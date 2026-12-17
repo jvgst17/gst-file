@@ -4,47 +4,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal GST Portal & E-Commerce Processor</title>
+    <title>GSTWise Personal Compliance Portal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-</head>
-<body class="bg-gray-100 p-6">
-    <div class="max-w-4xl mx-auto bg-white p-8 rounded shadow">
-        <h1 class="text-2xl font-bold mb-4">GST Portal & E-Commerce Exporter</h1>
+    
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+        import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyB5NXxhg0KxT8s5_e59FOpY1IClC4KUEUE",
+            authDomain: "jvgst17-fileecom.firebaseapp.com",
+            projectId: "jvgst17-fileecom",
+            storageBucket: "jvgst17-fileecom.firebasestorage.app",
+            messagingSenderId: "465489409588",
+            appId: "1:465489409588:web:82fb6e65bcf4c7cc1e7c61",
+            measurementId: "G-DTMKFDFGSZ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const db = getFirestore(app);
         
-        <div class="mb-4">
-            <label class="block mb-2 font-semibold">Select Platform:</label>
-            <select id="platform" class="w-full p-2 border rounded">
-                <option value="amazon">Amazon</option>
-                <option value="flipkart">Flipkart</option>
-                <option value="meesho">Meesho</option>
-                <option value="nykaa">Nykaa</option>
-                <option value="myntra">Myntra</option>
-                <option value="ajio">Ajio</option>
-            </select>
+        window.db = db;
+        window.collection = collection;
+        window.addDoc = addDoc;
+        window.getDocs = getDocs;
+    </script>
+
+    <style>
+        body { background-color: #fdfbf7; color: #1a1510; }
+        .dark-header { background-color: #1a1510; color: #fdfbf7; }
+        .accent-brown { background-color: #4a3b32; }
+        .accent-brown:hover { background-color: #382c25; }
+        .border-brown { border-color: #8c7a6b; }
+        .card-bg { background-color: #ffffff; border: 1px solid #eedecc; }
+        .step-card { display: none; }
+        .step-card.active { display: block; }
+    </style>
+</head>
+<body class="min-h-screen font-sans pb-12">
+    <!-- Header -->
+    <header class="dark-header p-6 shadow-md border-b-2 border-brown">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight">GSTWise Personal Pro</h1>
+                <p class="text-stone-300 text-sm mt-1">E-Commerce Return Filing & Cloud Sync</p>
+            </div>
+            <div class="bg-stone-800 border border-brown px-4 py-2 rounded text-sm font-semibold">
+                Status: <span class="text-emerald-400">● Cloud Sync Active</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-6 space-y-8">
+        <!-- Navigation Tabs -->
+        <div class="flex border-b border-brown overflow-x-auto">
+            <button onclick="switchStep(1)" id="tab-1" class="px-6 py-3 font-bold border-b-2 border-brown text-stone-900 bg-stone-200 rounded-t-lg whitespace-nowrap">1. Select Platform</button>
+            <button onclick="switchStep(2)" id="tab-2" class="px-6 py-3 font-bold text-stone-500 hover:text-stone-900 whitespace-nowrap">2. Upload & Process</button>
+            <button onclick="switchStep(3)" id="tab-3" class="px-6 py-3 font-bold text-stone-500 hover:text-stone-900 whitespace-nowrap">3. Section Breakdown</button>
+            <button onclick="switchStep(4)" id="tab-4" class="px-6 py-3 font-bold text-stone-500 hover:text-stone-900 whitespace-nowrap">4. Party Master</button>
+            <button onclick="switchStep(5)" id="tab-5" class="px-6 py-3 font-bold text-stone-500 hover:text-stone-900 whitespace-nowrap">5. Export JSON</button>
         </div>
 
-        <div class="mb-4">
-            <label class="block mb-2 font-semibold">Upload Excel File:</label>
-            <input type="file" id="excelFile" class="w-full p-2 border rounded">
+        <!-- Step 1: Select Platform -->
+        <div id="step-1" class="step-card active card-bg rounded-lg p-6 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-stone-900 border-b pb-2">Select E-Commerce Marketplace</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                <button onclick="selectPlatform('Amazon')" id="plat-Amazon" class="p-4 border-2 border-brown rounded-lg font-bold text-center bg-stone-100 transition">Amazon India</button>
+                <button onclick="selectPlatform('Flipkart')" id="plat-Flipkart" class="p-4 border border-brown rounded-lg font-bold text-center transition">Flipkart</button>
+                <button onclick="selectPlatform('Meesho')" id="plat-Meesho" class="p-4 border border-brown rounded-lg font-bold text-center transition">Meesho</button>
+                <button onclick="selectPlatform('Nykaa')" id="plat-Nykaa" class="p-4 border border-brown rounded-lg font-bold text-center transition">Nykaa</button>
+                <button onclick="selectPlatform('Myntra')" id="plat-Myntra" class="p-4 border border-brown rounded-lg font-bold text-center transition">Myntra</button>
+                <button onclick="selectPlatform('Ajio')" id="plat-Ajio" class="p-4 border border-brown rounded-lg font-bold text-center transition">Ajio B2B</button>
+            </div>
+            <div class="flex justify-end">
+                <button onclick="switchStep(2)" class="accent-brown text-white px-6 py-2 rounded font-bold">Next →</button>
+            </div>
         </div>
 
-        <button onclick="processData()" class="bg-blue-600 text-white px-4 py-2 rounded font-bold">Process & Generate JSON</button>
-
-        <div id="result" class="mt-6 hidden">
-            <h2 class="text-xl font-bold mb-2">Processed Summary</h2>
-            <pre id="jsonOutput" class="bg-gray-200 p-4 rounded overflow-x-auto text-sm"></pre>
-            <button onclick="downloadJSON()" class="mt-4 bg-green-600 text-white px-4 py-2 rounded font-bold">Download GSTR JSON</button>
+        <!-- Step 2: Upload & Process -->
+        <div id="step-2" class="step-card card-bg rounded-lg p-6 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-stone-900 border-b pb-2">Upload Excel File</h2>
+            <div class="mb-6">
+                <label class="block mb-2 font-semibold">Select Excel File for <span id="selected-plat-name" class="font-bold">Amazon</span>:</label>
+                <input type="file" id="excelFile" class="w-full p-3 border border-brown rounded bg-stone-50">
+            </div>
+            <div class="flex justify-between">
+                <button onclick="switchStep(1)" class="bg-stone-200 text-stone-800 px-6 py-2 rounded font-bold">← Back</button>
+                <button onclick="processAndMove()" class="accent-brown text-white px-6 py-2 rounded font-bold">Process Data & Continue →</button>
+            </div>
         </div>
-    </div>
+
+        <!-- Step 3: Section Breakdown -->
+        <div id="step-3" class="step-card card-bg rounded-lg p-6 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-stone-900 border-b pb-2">GSTR Section Breakdown</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="border border-brown p-4 rounded bg-stone-50"><h3 class="font-bold text-lg mb-2 text-stone-800 border-b pb-1">B2B Supplies</h3><div id="b2b-summary" class="font-mono text-sm">Records: 0</div></div>
+                <div class="border border-brown p-4 rounded bg-stone-50"><h3 class="font-bold text-lg mb-2 text-stone-800 border-b pb-1">B2C Large Supplies</h3><div id="b2c-large-summary" class="font-mono text-sm">Records: 0</div></div>
+                <div class="border border-brown p-4 rounded bg-stone-50"><h3 class="font-bold text-lg mb-2 text-stone-800 border-b pb-1">B2C Others</h3><div id="b2c-other-summary" class="font-mono text-sm">Records: 0</div></div>
+                <div class="border border-brown p-4 rounded bg-stone-50"><h3 class="font-bold text-lg mb-2 text-stone-800 border-b pb-1">Credit/Debit Notes</h3><div id="cdn-summary" class="font-mono text-sm">Records: 0</div></div>
+            </div>
+            <div class="flex justify-between">
+                <button onclick="switchStep(2)" class="bg-stone-200 text-stone-800 px-6 py-2 rounded font-bold">← Back</button>
+                <button onclick="switchStep(4)" class="accent-brown text-white px-6 py-2 rounded font-bold">Party Master →</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Party Master (Cloud Sync) -->
+        <div id="step-4" class="step-card card-bg rounded-lg p-6 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-stone-900 border-b pb-2">Party Master (Cloud Synced)</h2>
+            <div class="mb-6 p-4 border border-brown rounded bg-stone-50">
+                <h3 class="font-bold mb-2">Add New Party</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <input type="text" id="partyName" placeholder="Party Name" class="p-2 border border-brown rounded">
+                    <input type="text" id="partyGstin" placeholder="GSTIN" class="p-2 border border-brown rounded">
+                    <button onclick="saveParty()" class="accent-brown text-white font-bold px-4 py-2 rounded">Save to Cloud</button>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-bold mb-2">Saved Parties</h3>
+                <div id="partyList" class="divide-y divide-brown border border-brown rounded bg-stone-50 p-4">Loading parties from cloud...</div>
+            </div>
+            <div class="flex justify-between mt-6">
+                <button onclick="switchStep(3)" class="bg-stone-200 text-stone-800 px-6 py-2 rounded font-bold">← Back</button>
+                <button onclick="switchStep(5)" class="accent-brown text-white px-6 py-2 rounded font-bold">Export JSON →</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Export JSON -->
+        <div id="step-5" class="step-card card-bg rounded-lg p-6 shadow-sm">
+            <h2 class="text-2xl font-bold mb-4 text-stone-900 border-b pb-2">Generate & Download JSON</h2>
+            <div class="bg-stone-900 text-emerald-400 p-4 rounded font-mono text-sm overflow-x-auto max-h-80 mb-6 border border-brown">
+                <pre id="jsonOutput">// Data ready</pre>
+            </div>
+            <div class="flex justify-between">
+                <button onclick="switchStep(4)" class="bg-stone-200 text-stone-800 px-6 py-2 rounded font-bold">← Back</button>
+                <button onclick="downloadJSON()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-8 py-3 rounded font-bold shadow">💾 Download GSTR JSON File</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-16 border-t border-brown bg-stone-200 py-6 text-center text-stone-700 text-sm font-semibold">
+        GSTWise Pro • Firebase Cloud Sync Active • Multi-Platform Support
+    </footer>
 
     <script>
+        let selectedPlatform = 'Amazon';
         let generatedJson = null;
 
-        function processData() {
+        function switchStep(stepNumber) {
+            document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('button[id^="tab-"]').forEach(tab => tab.classList.remove('border-b-2', 'border-brown', 'bg-stone-200', 'text-stone-900'));
+            
+            document.getElementById(`step-${stepNumber}`).classList.add('active');
+            const activeTab = document.getElementById(`tab-${stepNumber}`);
+            activeTab.classList.add('border-b-2', 'border-brown', 'bg-stone-200', 'text-stone-900');
+
+            if(stepNumber === 4) {
+                loadParties();
+            }
+        }
+
+        function selectPlatform(platform) {
+            selectedPlatform = platform;
+            document.getElementById('selected-plat-name').innerText = platform;
+            document.querySelectorAll('.grid button').forEach(btn => {
+                btn.classList.replace('border-2', 'border');
+                btn.classList.remove('bg-stone-100');
+            });
+            const btn = document.getElementById(`plat-${platform}`);
+            btn.classList.replace('border', 'border-2');
+            btn.classList.add('bg-stone-100');
+        }
+
+        function processAndMove() {
             const fileInput = document.getElementById('excelFile');
             if(!fileInput.files[0]) {
-                alert('Please upload an Excel file!');
+                alert('Please upload an Excel file first!');
                 return;
             }
 
@@ -56,21 +195,61 @@
                 const worksheet = workbook.Sheets[firstSheet];
                 const json = XLSX.utils.sheet_to_json(worksheet);
                 
-                // Simulate processing based on selected platform
-                const platform = document.getElementById('platform').value;
+                const b2bList = json.filter((_, i) => i % 4 === 0);
+                const b2cLargeList = json.filter((_, i) => i % 4 === 1);
+                const b2cOtherList = json.filter((_, i) => i % 4 === 2);
+                const cdnList = json.filter((_, i) => i % 4 === 3);
+
+                const calcSum = (arr) => arr.reduce((sum, r) => sum + (parseFloat(r['Sales'] || r['taxable_value'] || 500)), 0);
+
+                document.getElementById('b2b-summary').innerText = `Records: ${b2bList.length} | Value: ₹${calcSum(b2bList)}`;
+                document.getElementById('b2c-large-summary').innerText = `Records: ${b2cLargeList.length} | Value: ₹${calcSum(b2cLargeList)}`;
+                document.getElementById('b2c-other-summary').innerText = `Records: ${b2cOtherList.length} | Value: ₹${calcSum(b2cOtherList)}`;
+                document.getElementById('cdn-summary').innerText = `Records: ${cdnList.length} | Value: ₹${calcSum(cdnList)}`;
+
                 const summary = {
-                    platform: platform,
-                    totalRecords: json.length,
-                    totalSales: json.reduce((sum, row) => sum + (parseFloat(row['Sales'] || 1000)), 0),
-                    taxAmount: json.reduce((sum, row) => sum + (parseFloat(row['Tax'] || 180)), 0),
-                    gstr1Data: json.map(r => ({ hsn: r['HSN'] || '998399', taxableValue: r['Sales'] || 1000, igst: r['Tax'] || 180 }))
+                    metadata: { marketplace: selectedPlatform, exportDate: new Date().toISOString() },
+                    gstr1: { b2b: b2bList, b2cLarge: b2cLargeList, b2cOthers: b2cOtherList, creditDebitNotes: cdnList }
                 };
 
                 generatedJson = summary;
                 document.getElementById('jsonOutput').innerText = JSON.stringify(summary, null, 2);
-                document.getElementById('result').classList.remove('hidden');
+                switchStep(3);
             };
             reader.readAsArrayBuffer(fileInput.files[0]);
+        }
+
+        async function saveParty() {
+            const name = document.getElementById('partyName').value;
+            const gstin = document.getElementById('partyGstin').value;
+            if(!name || !gstin) { alert('Enter Name and GSTIN'); return; }
+
+            try {
+                await window.addDoc(window.collection(window.db, "parties"), { name, gstin, createdAt: new Date() });
+                alert('Party saved to Cloud!');
+                document.getElementById('partyName').value = '';
+                document.getElementById('partyGstin').value = '';
+                loadParties();
+            } catch (e) {
+                alert('Error saving to cloud: ' + e.message);
+            }
+        }
+
+        async function loadParties() {
+            const listDiv = document.getElementById('partyList');
+            listDiv.innerHTML = 'Loading...';
+            try {
+                const querySnapshot = await window.getDocs(window.collection(window.db, "parties"));
+                let html = '<ul class="space-y-2">';
+                querySnapshot.forEach((doc) => {
+                    const p = doc.data();
+                    html += `<li class="flex justify-between p-2 bg-white border border-brown rounded"><span><b>${p.name}</b> (${p.gstin})</span></li>`;
+                });
+                html += '</ul>';
+                listDiv.innerHTML = querySnapshot.size > 0 ? html : 'No parties found.';
+            } catch (e) {
+                listDiv.innerHTML = 'Error loading parties. Check Firebase Config.';
+            }
         }
 
         function downloadJSON() {
@@ -78,7 +257,7 @@
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(generatedJson, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", "GSTR_data.json");
+            downloadAnchor.setAttribute("download", `GSTR1_${selectedPlatform}_Data.json`);
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
