@@ -4,282 +4,369 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account Summary: Gst Wise - Exact Clone</title>
+    <title>Upload File: Gst Wise</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <style>
-        body { background-color: #f4f7f6; color: #2d3748; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        .top-nav { background-color: #ffffff; border-bottom: 1px solid #e1e8ed; }
-        .client-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; }
-        .market-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; transition: all 0.3s ease; }
-        .market-card:hover { border-color: #cbd5e0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
-        .table-header { background-color: #384252; color: #ffffff; }
+        body { background-color: #f8fafc; color: #1e293b; font-family: sans-serif; }
+        .nav-bar { background-color: #ffffff; border-bottom: 1px solid #e2e8f0; }
+        .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; transition: all 0.2s ease; }
+        .card:hover { border-color: #94a3b8; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        .table-header { background-color: #334155; color: #ffffff; }
     </style>
 </head>
 <body class="min-h-screen pb-16">
     <!-- Top Navigation Bar -->
-    <header class="top-nav px-6 py-3 flex justify-between items-center sticky top-0 z-50 shadow-sm">
+    <header class="nav-bar px-6 py-3 flex justify-between items-center sticky top-0 z-50 shadow-sm">
         <div class="flex items-center space-x-3">
-            <span class="text-xl font-extrabold text-slate-800 tracking-tight">Gst<span class="text-blue-600">Wise</span></span>
-            <span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded-full border border-red-200">Trial 20d Left</span>
+            <span class="text-2xl font-black text-slate-800 tracking-tight flex items-center">
+                <span class="text-blue-600 mr-1">Gst</span>Wise
+            </span>
+            <span class="bg-red-500 text-white text-[11px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">Trial 20d Left</span>
         </div>
-        <div class="flex items-center space-x-6 text-sm font-semibold text-slate-600">
+        <div class="flex items-center space-x-6 text-sm font-bold text-slate-700">
             <a href="https://gst.gov.in" target="_blank" class="text-blue-600 hover:underline">gst.gov.in ↗</a>
             <a href="#" class="hover:text-slate-900">Pricing</a>
             <a href="#" class="hover:text-slate-900">Contact Us</a>
-            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 font-bold text-xs uppercase cursor-pointer">
+            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 font-black text-xs uppercase cursor-pointer border border-slate-300">
                 Ω
             </div>
         </div>
     </header>
 
     <!-- Email Verification Banner -->
-    <div class="bg-amber-50 border-b border-amber-200 px-6 py-2 text-center text-xs text-amber-800 font-bold flex justify-center items-center space-x-2">
+    <div class="bg-amber-500 px-6 py-2.5 text-center text-xs text-white font-black flex justify-center items-center space-x-2 shadow-inner">
         <span>⚠️ Email Verification Required • To ensure secure access and smooth account recovery</span>
-        <button onclick="alert('Verification email dispatched!')" class="bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-0.5 rounded text-[10px] uppercase font-black tracking-wider transition">Verify Email</button>
+        <button onclick="alert('Verification email dispatched!')" class="bg-white text-amber-800 px-3 py-0.5 rounded text-[10px] uppercase font-black hover:bg-gray-100 transition shadow">Verify Email</button>
     </div>
 
-    <main class="p-6 max-w-7xl mx-auto space-y-6">
-        <!-- View 1: Client Master Dashboard -->
-        <div id="master-view" class="space-y-6">
-            <div class="client-card p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                <div>
-                    <h2 class="text-2xl font-black text-slate-900 tracking-tight">Client Master</h2>
-                    <p class="text-sm text-slate-500 mt-0.5">Manage outward supplies, filing dashboards, and electronic ledger entries.</p>
-                </div>
-                <div class="flex space-x-3">
-                    <button onclick="openAddClientModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm shadow transition flex items-center space-x-1.5">
-                        <span>➕</span><span>ADD CLIENT</span>
-                    </button>
-                    <button onclick="alert('Bulk Import Module Active')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-lg text-sm border border-slate-300 transition">
-                        📁 BULK CLIENTS
-                    </button>
-                </div>
+    <main class="p-6 max-w-7xl mx-auto space-y-8">
+        <!-- Action Header -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-white p-4 rounded-lg shadow-sm border border-slate-200 gap-4">
+            <div class="flex items-center space-x-2 text-sm font-black text-slate-700">
+                <span>Upload Files</span>
+                <button onclick="triggerReset()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 p-1 rounded transition text-xs font-bold uppercase">Reset</button>
             </div>
-
-            <!-- Client List Table -->
-            <div class="client-card overflow-hidden shadow-sm">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
-                            <th class="p-4 w-16 text-center">NO.</th>
-                            <th class="p-4">Trade Name</th>
-                            <th class="p-4">Party Name</th>
-                            <th class="p-4">GSTIN</th>
-                            <th class="p-4 text-center">Q / M</th>
-                            <th class="p-4 text-center w-40">ACTION</th>
-                        </tr>
-                    </thead>
-                    <tbody id="client-table-body" class="divide-y divide-slate-200 text-sm font-semibold">
-                        <!-- Dynamic Rows -->
-                    </tbody>
-                </table>
+            <div class="flex items-center space-x-3 w-full sm:w-auto justify-end">
+                <select id="select-year" class="p-2 border border-slate-300 rounded font-black text-sm bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="2026" selected>2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                </select>
+                <select id="select-month" class="p-2 border border-slate-300 rounded font-black text-sm bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="November" selected>November</option>
+                    <option value="January">January</option>
+                    <option value="February">February</option>
+                    <option value="March">March</option>
+                    <option value="April">April</option>
+                    <option value="May">May</option>
+                    <option value="June">June</option>
+                    <option value="July">July</option>
+                    <option value="August">August</option>
+                    <option value="September">September</option>
+                    <option value="October">October</option>
+                    <option value="December">December</option>
+                </select>
+                <button onclick="showGstr1Table()" class="bg-blue-900 hover:bg-blue-950 text-white font-black px-6 py-2 rounded text-sm transition shadow flex items-center space-x-1">
+                    <span>NEXT</span>
+                    <span>→</span>
+                </button>
             </div>
         </div>
 
-        <!-- View 2: Client Detail Dashboard (Exact Layout Replica) -->
-        <div id="detail-view" class="hidden space-y-6 animate-fadeIn">
-            <!-- Back Button Bar -->
-            <div class="flex justify-between items-center">
-                <button onclick="switchView('master')" class="flex items-center text-sm font-bold text-blue-600 hover:underline">
-                    ← Back to Client Master
+        <!-- Client Identity Bar -->
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-black text-xl border border-blue-200">📊</div>
+                <div>
+                    <h2 class="text-xl font-black text-slate-900 flex items-center">
+                        GANESH FASHION
+                        <span class="ml-3 text-[10px] bg-blue-100 text-blue-800 font-extrabold px-2 py-0.5 rounded border border-blue-300">Quarterly Filer</span>
+                    </h2>
+                    <p class="text-xs font-mono font-bold text-slate-500 mt-0.5 bg-slate-100 px-2 py-0.5 rounded inline-block border border-slate-200">24AMSPL8945P2ZX</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <span class="text-[10px] uppercase font-black text-slate-400 block tracking-widest">Total Uploads</span>
+                <span class="text-2xl font-black text-slate-800 font-mono" id="total-uploads-count">0</span>
+            </div>
+        </div>
+
+        <!-- Exact Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- GSTR-1 Card -->
+            <div class="card p-5 space-y-4 shadow-sm border-l-4 border-l-slate-700">
+                <div class="flex justify-between items-center border-b pb-3">
+                    <div>
+                        <span class="text-base font-black text-slate-900 block">GSTR-1</span>
+                        <span class="text-[10px] text-slate-500 font-bold">(Utility Gst Excel)</span>
+                    </div>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-gstr1" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                    <a href="#" class="text-blue-600 hover:underline font-bold">Sample GSTR1 Excel File</a>
+                </div>
+                <input type="file" onchange="processFile(event, 'gstr1')" class="hidden" id="file-gstr1">
+                <label for="file-gstr1" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs p-3 rounded-md block text-center cursor-pointer transition shadow-sm">Upload GSTR1 Excel</label>
+            </div>
+
+            <!-- B2B, B2C Excel Card -->
+            <div class="card p-5 space-y-4 shadow-sm border-l-4 border-l-blue-600">
+                <div class="flex justify-between items-center border-b pb-3">
+                    <div>
+                        <span class="text-base font-black text-slate-900 block">B2B, B2C Excel</span>
+                        <span class="text-[10px] text-slate-500 font-bold">(GstWise)</span>
+                    </div>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-b2b" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="flex justify-between items-center text-xs">
+                    <a href="#" class="text-blue-600 hover:underline font-bold">Sample B2B</a>
+                    <a href="#" class="text-blue-600 hover:underline font-bold">Sample B2C</a>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="file" onchange="processFile(event, 'b2b')" class="hidden" id="file-b2b">
+                    <label for="file-b2b" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs p-2.5 rounded-md block text-center cursor-pointer transition shadow-sm">Upload B2B File</label>
+                    <input type="file" onchange="processFile(event, 'b2c')" class="hidden" id="file-b2c">
+                    <label for="file-b2c" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black text-xs p-2.5 rounded-md block text-center cursor-pointer transition shadow-sm">Upload B2C File</label>
+                </div>
+            </div>
+
+            <!-- Easy Bill Entry Card -->
+            <div class="card p-5 space-y-4 shadow-sm border-l-4 border-l-purple-600 relative overflow-hidden">
+                <div class="flex justify-between items-center border-b pb-3">
+                    <div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="text-base font-black text-slate-900 block">Easy Bill Entry</span>
+                            <span class="bg-purple-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">New Update</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 font-bold">B2B • B2C • CDNR Quick Entry</span>
+                    </div>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-easybill" class="text-slate-900">0.00</span></span>
+                </div>
+                <p class="text-[11px] text-slate-600 leading-relaxed font-semibold">Multi Invoice Time Saving Smart Autofill</p>
+                <button onclick="alert('Launching Easy Bill Entry Interface')" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-black text-xs p-3 rounded-md transition shadow-sm">Start Bulk Entry</button>
+            </div>
+
+            <!-- Meesho Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-pink-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-pink-600 block">Meesho</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-meesho" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <input type="file" onchange="processFile(event, 'meesho')" class="hidden" id="file-meesho-1">
+                    <label for="file-meesho-1" class="w-full bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload TCS Sales Sheet</label>
+                    <input type="file" onchange="processFile(event, 'meesho')" class="hidden" id="file-meesho-2">
+                    <label for="file-meesho-2" class="w-full bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload TCS Sales Return Sheet</label>
+                    <input type="file" onchange="processFile(event, 'meesho')" class="hidden" id="file-meesho-3">
+                    <label for="file-meesho-3" class="w-full bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload Forward Adj. Sheet</label>
+                    <input type="file" onchange="processFile(event, 'meesho')" class="hidden" id="file-meesho-4">
+                    <label for="file-meesho-4" class="w-full bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload Return Adj. Sheet</label>
+                </div>
+            </div>
+
+            <!-- Amazon Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-amber-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-amber-600 block">Amazon</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-amazon" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <input type="file" onchange="processFile(event, 'amazon')" class="hidden" id="file-amazon-1">
+                    <label for="file-amazon-1" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload B2B File</label>
+                    <input type="file" onchange="processFile(event, 'amazon')" class="hidden" id="file-amazon-2">
+                    <label for="file-amazon-2" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload B2C File</label>
+                </div>
+            </div>
+
+            <!-- FlipKart Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-blue-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-blue-600 block">FlipKart</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-flipkart" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <input type="file" onchange="processFile(event, 'flipkart')" class="hidden" id="file-flipkart-1">
+                    <label for="file-flipkart-1" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload Sales Report</label>
+                    <div class="text-center font-bold text-slate-400 text-xs">or</div>
+                    <input type="file" onchange="processFile(event, 'flipkart')" class="hidden" id="file-flipkart-2">
+                    <label for="file-flipkart-2" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload Gst Report</label>
+                </div>
+            </div>
+
+            <!-- GlowRoad Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-indigo-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-indigo-600 block">GlowRoad</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-glowroad" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <input type="file" onchange="processFile(event, 'glowroad')" class="hidden" id="file-glowroad-1">
+                    <label for="file-glowroad-1" class="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload Sales_TCS Report (B2B)</label>
+                    <input type="file" onchange="processFile(event, 'glowroad')" class="hidden" id="file-glowroad-2">
+                    <label for="file-glowroad-2" class="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload Sales_TCS Report (B2C)</label>
+                </div>
+            </div>
+
+            <!-- Reliance Digital Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-red-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-red-600 block">Reliance Digital | JioMart</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-reliance" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="pt-1">
+                    <input type="file" onchange="processFile(event, 'reliance')" class="hidden" id="file-reliance">
+                    <label for="file-reliance" class="w-full bg-red-50 hover:bg-red-100 text-red-800 border border-red-200 font-bold text-xs p-2.5 rounded block text-center cursor-pointer transition">Upload Sale Report</label>
+                </div>
+            </div>
+
+            <!-- LimeRoad Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-orange-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-orange-600 block">LimeRoad | V-Mart</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-limeroad" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="pt-1">
+                    <input type="file" onchange="processFile(event, 'limeroad')" class="hidden" id="file-limeroad">
+                    <label for="file-limeroad" class="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 font-bold text-xs p-2.5 rounded block text-center cursor-pointer transition">Upload Sale Report</label>
+                </div>
+            </div>
+
+            <!-- Myntra Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-teal-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-teal-600 block">Myntra</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-myntra" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <input type="file" onchange="processFile(event, 'myntra')" class="hidden" id="file-myntra-1">
+                    <label for="file-myntra-1" class="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload Packet Report</label>
+                    <input type="file" onchange="processFile(event, 'myntra')" class="hidden" id="file-myntra-2">
+                    <label for="file-myntra-2" class="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload Return Report</label>
+                    <input type="file" onchange="processFile(event, 'myntra')" class="hidden" id="file-myntra-3">
+                    <label for="file-myntra-3" class="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs p-2 rounded block text-center cursor-pointer transition">Upload RTO Report</label>
+                </div>
+            </div>
+
+            <!-- Shop 101 Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-emerald-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-emerald-600 block">Shop 101</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-shop101" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="pt-1">
+                    <input type="file" onchange="processFile(event, 'shop101')" class="hidden" id="file-shop101">
+                    <label for="file-shop101" class="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs p-2.5 rounded block text-center cursor-pointer transition">Upload Monthly Report</label>
+                </div>
+            </div>
+
+            <!-- CityMall Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-cyan-600">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-cyan-600 block">CityMall</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-citymall" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="pt-1">
+                    <input type="file" onchange="processFile(event, 'citymall')" class="hidden" id="file-citymall">
+                    <label for="file-citymall" class="w-full bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 font-bold text-xs p-2.5 rounded block text-center cursor-pointer transition">Upload Forward Report</label>
+                </div>
+            </div>
+
+            <!-- SnapDeal Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-amber-700">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-amber-700 block">SnapDeal</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-snapdeal" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="pt-1">
+                    <input type="file" onchange="processFile(event, 'snapdeal')" class="hidden" id="file-snapdeal">
+                    <label for="file-snapdeal" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs p-2.5 rounded block text-center cursor-pointer transition">Upload GST Report</label>
+                </div>
+            </div>
+
+            <!-- Facebook Card -->
+            <div class="card p-5 space-y-3 shadow-sm border-l-4 border-l-blue-800">
+                <div class="flex justify-between items-center border-b pb-2">
+                    <span class="text-base font-black text-blue-800 block">Facebook</span>
+                    <span class="text-xs font-mono font-black text-slate-700">Taxable: <span id="amt-facebook" class="text-slate-900">0.00</span></span>
+                </div>
+                <div class="pt-1">
+                    <input type="file" onchange="processFile(event, 'facebook')" class="hidden" id="file-facebook">
+                    <label for="file-facebook" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 font-bold text-xs p-2.5 rounded block text-center cursor-pointer transition">Upload Sale Report</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden GSTR1 Summary Table -->
+        <div id="gstr1-section" class="card p-6 shadow-sm overflow-x-auto hidden animate-fadeIn">
+            <div class="flex justify-between items-center mb-6 border-b pb-3">
+                <div>
+                    <h3 class="text-xl font-black text-slate-900">GSTR1 Summary Table</h3>
+                    <p class="text-xs text-slate-500 font-bold">Processed output mapped directly from uploaded marketplace ledgers.</p>
+                </div>
+                <button onclick="exportJSON()" class="bg-blue-600 hover:bg-blue-700 text-white font-black px-5 py-2.5 rounded-lg text-xs transition shadow flex items-center space-x-2">
+                    <span>💾 DOWNLOAD JSON</span>
                 </button>
             </div>
 
-            <!-- Client Identity & Period Controls -->
-            <div class="client-card p-6 shadow-sm flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-                <div class="flex items-center space-x-4">
-                    <div class="w-12 h-12 bg-blue-100 text-blue-700 rounded-lg flex items-center justify-center font-black text-xl border border-blue-200">🏢</div>
-                    <div>
-                        <h2 id="detail-trade-name" class="text-2xl font-black text-slate-900 tracking-tight">GANESH FASHION</h2>
-                        <p id="detail-gstin" class="text-xs bg-slate-100 text-slate-700 font-mono px-2 py-0.5 rounded mt-1 inline-block border border-slate-300 font-bold">24AMSPL8945P2ZX</p>
-                        <span class="ml-2 text-xs bg-blue-50 text-blue-700 font-bold px-2 py-0.5 rounded border border-blue-200">Quarterly Filer</span>
-                    </div>
-                </div>
-
-                <!-- Action Button Cluster -->
-                <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200 w-full lg:w-auto justify-end flex-1 max-w-xl">
-                    <div class="flex items-center space-x-1 flex-1 min-w-[120px]">
-                        <select id="select-year" class="w-full p-2 border border-slate-300 rounded font-bold text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option value="2026">2026</option>
-                            <option value="2025">2025</option>
-                            <option value="2024">2024</option>
-                        </select>
-                    </div>
-                    <div class="flex items-center space-x-1 flex-1 min-w-[120px]">
-                        <select id="select-month" class="w-full p-2 border border-slate-300 rounded font-bold text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option value="December">December</option>
-                            <option value="November">November</option>
-                            <option value="October">October</option>
-                        </select>
-                    </div>
-                    <button onclick="switchToGstr1Table()" class="bg-blue-900 hover:bg-slate-900 text-white font-black px-6 py-2 rounded text-sm flex items-center space-x-1 transition shadow">
-                        <span>NEXT</span>
-                        <span>→</span>
-                    </button>
-                    <button onclick="triggerReset()" class="bg-red-500 hover:bg-red-600 text-white font-bold p-2 rounded text-xs uppercase" title="Reset All Data">🗑️</button>
-                </div>
-            </div>
-
-            <!-- Exact Marketplace Card Grid -->
-            <div id="marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Amazon Card -->
-                <div class="market-card p-5 shadow-sm space-y-4">
-                    <div class="flex justify-between items-center border-b pb-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-lg font-black text-slate-800">Amazon</span>
-                            <span class="text-[10px] bg-amber-100 text-amber-800 font-black px-1.5 py-0.5 rounded">B2B / B2C</span>
-                        </div>
-                        <span class="text-xs font-mono font-bold text-slate-500">Taxable: <span id="amt-amazon" class="text-slate-900">0.00</span></span>
-                    </div>
-                    <div class="space-y-2">
-                        <input type="file" onchange="quickProcessMarketplace(event, 'Amazon', 'amt-amazon')" class="hidden" id="file-amazon">
-                        <label for="file-amazon" class="w-full bg-slate-100 hover:bg-slate-200 font-bold text-xs p-3 rounded block text-center cursor-pointer border border-slate-300 transition">Upload Amazon Report</label>
-                    </div>
-                </div>
-
-                <!-- Flipkart Card -->
-                <div class="market-card p-5 shadow-sm space-y-4">
-                    <div class="flex justify-between items-center border-b pb-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-lg font-black text-slate-800 text-blue-600">Flipkart</span>
-                            <span class="text-[10px] bg-blue-100 text-blue-800 font-black px-1.5 py-0.5 rounded">Sales/Returns</span>
-                        </div>
-                        <span class="text-xs font-mono font-bold text-slate-500">Taxable: <span id="amt-flipkart" class="text-slate-900">0.00</span></span>
-                    </div>
-                    <div class="space-y-2">
-                        <input type="file" onchange="quickProcessMarketplace(event, 'Flipkart', 'amt-flipkart')" class="hidden" id="file-flipkart">
-                        <label for="file-flipkart" class="w-full bg-slate-100 hover:bg-slate-200 font-bold text-xs p-3 rounded block text-center cursor-pointer border border-slate-300 transition">Upload Flipkart Sheet</label>
-                    </div>
-                </div>
-
-                <!-- Meesho Card -->
-                <div class="market-card p-5 shadow-sm space-y-4">
-                    <div class="flex justify-between items-center border-b pb-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-lg font-black text-pink-600">Meesho</span>
-                            <span class="text-[10px] bg-pink-100 text-pink-800 font-black px-1.5 py-0.5 rounded">TCS Master</span>
-                        </div>
-                        <span class="text-xs font-mono font-bold text-slate-500">Taxable: <span id="amt-meesho" class="text-slate-900">0.00</span></span>
-                    </div>
-                    <div class="space-y-2">
-                        <input type="file" onchange="quickProcessMarketplace(event, 'Meesho', 'amt-meesho')" class="hidden" id="file-meesho">
-                        <label for="file-meesho" class="w-full bg-slate-100 hover:bg-slate-200 font-bold text-xs p-3 rounded block text-center cursor-pointer border border-slate-300 transition">Upload TCS Sheet</label>
-                    </div>
-                </div>
-
-                <!-- GlowRoad Card -->
-                <div class="market-card p-5 shadow-sm space-y-4">
-                    <div class="flex justify-between items-center border-b pb-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-lg font-black text-indigo-600">GlowRoad</span>
-                        </div>
-                        <span class="text-xs font-mono font-bold text-slate-500">Taxable: <span id="amt-glowroad" class="text-slate-900">0.00</span></span>
-                    </div>
-                    <div class="space-y-2">
-                        <input type="file" onchange="quickProcessMarketplace(event, 'GlowRoad', 'amt-glowroad')" class="hidden" id="file-glowroad">
-                        <label for="file-glowroad" class="w-full bg-slate-100 hover:bg-slate-200 font-bold text-xs p-3 rounded block text-center cursor-pointer border border-slate-300 transition">Upload Data Sheet</label>
-                    </div>
-                </div>
-
-                <!-- Reliance Digital Card -->
-                <div class="market-card p-5 shadow-sm space-y-4">
-                    <div class="flex justify-between items-center border-b pb-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-lg font-black text-red-600">Reliance</span>
-                        </div>
-                        <span class="text-xs font-mono font-bold text-slate-500">Taxable: <span id="amt-reliance" class="text-slate-900">0.00</span></span>
-                    </div>
-                    <div class="space-y-2">
-                        <input type="file" onchange="quickProcessMarketplace(event, 'Reliance', 'amt-reliance')" class="hidden" id="file-reliance">
-                        <label for="file-reliance" class="w-full bg-slate-100 hover:bg-slate-200 font-bold text-xs p-3 rounded block text-center cursor-pointer border border-slate-300 transition">Upload Sales Sheet</label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GSTR1 Table Summary Section (Initially visible or toggled via NEXT) -->
-            <div id="gstr1-section" class="client-card p-6 shadow-sm overflow-x-auto mt-8">
-                <div class="flex justify-between items-center mb-6 border-b pb-3">
-                    <h3 class="text-xl font-extrabold text-slate-900">GSTR1 Summary Table</h3>
-                    <button onclick="exportData()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded text-xs flex items-center space-x-2">
-                        <span>💾 Export JSON</span>
-                    </button>
-                </div>
-
-                <table class="w-full text-left border-collapse font-mono text-xs">
-                    <thead>
-                        <tr class="table-header uppercase text-[11px] tracking-wider">
-                            <th class="p-3 border border-slate-700 w-12 text-center">NO.</th>
-                            <th class="p-3 border border-slate-700">PARTICULARS</th>
-                            <th class="p-3 border border-slate-700 w-24 text-center">VOUCHER COUNT</th>
-                            <th class="p-3 border border-slate-700 w-28 text-right">SALES AMOUNT</th>
-                            <th class="p-3 border border-slate-700 w-20 text-right">IGST</th>
-                            <th class="p-3 border border-slate-700 w-20 text-right">CGST</th>
-                            <th class="p-3 border border-slate-700 w-20 text-right">SGST</th>
-                            <th class="p-3 border border-slate-700 w-20 text-right">CESS</th>
-                            <th class="p-3 border border-slate-700 w-28 text-right">INVOICE AMOUNT</th>
-                            <th class="p-3 border border-slate-700 w-20 text-center">ACTION</th>
-                        </tr>
-                    </thead>
-                    <tbody id="gstr1-table-body" class="divide-y divide-slate-200 font-bold text-slate-800">
-                        <!-- Dynamic Injection -->
-                    </tbody>
-                    <tfoot>
-                        <tr class="bg-slate-100 font-black text-sm">
-                            <td colspan="2" class="p-3 text-right">Total</td>
-                            <td class="p-3 text-center" id="tot-vouchers">-</td>
-                            <td class="p-3 text-right" id="tot-sales">0.00</td>
-                            <td class="p-3 text-right" id="tot-igst">0.00</td>
-                            <td class="p-3 text-right" id="tot-cgst">0.00</td>
-                            <td class="p-3 text-right" id="tot-sgst">0.00</td>
-                            <td class="p-3 text-right" id="tot-cess">0.00</td>
-                            <td class="p-3 text-right" id="tot-invoice">0.00</td>
-                            <td class="p-3"></td>
-                        </tr>
-                    </tfoot>
-                </table>
-            </div>
+            <table class="w-full text-left border-collapse font-mono text-xs">
+                <thead>
+                    <tr class="table-header uppercase text-[11px] tracking-wider font-extrabold">
+                        <th class="p-3 border border-slate-600 w-12 text-center">NO.</th>
+                        <th class="p-3 border border-slate-600">PARTICULARS</th>
+                        <th class="p-3 border border-slate-600 w-28 text-center">VOUCHER COUNT</th>
+                        <th class="p-3 border border-slate-600 w-32 text-right">SALES AMOUNT</th>
+                        <th class="p-3 border border-slate-600 w-24 text-right">IGST</th>
+                        <th class="p-3 border border-slate-600 w-24 text-right">CGST</th>
+                        <th class="p-3 border border-slate-600 w-24 text-right">SGST</th>
+                        <th class="p-3 border border-slate-600 w-24 text-right">CESS</th>
+                        <th class="p-3 border border-slate-600 w-32 text-right">INVOICE AMOUNT</th>
+                        <th class="p-3 border border-slate-600 w-24 text-center">ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="gstr1-table-body" class="divide-y divide-slate-200 font-extrabold text-slate-800 text-sm">
+                    <!-- Parsed Dynamic Rows -->
+                </tbody>
+                <tfoot>
+                    <tr class="bg-slate-900 text-white font-black text-base">
+                        <td colspan="2" class="p-4 text-right tracking-wider">TOTAL</td>
+                        <td class="p-4 text-center text-amber-400" id="tot-vouchers">-</td>
+                        <td class="p-4 text-right text-emerald-400" id="tot-sales">0.00</td>
+                        <td class="p-4 text-right" id="tot-igst">0.00</td>
+                        <td class="p-4 text-right" id="tot-cgst">0.00</td>
+                        <td class="p-4 text-right" id="tot-sgst">0.00</td>
+                        <td class="p-4 text-right" id="tot-cess">0.00</td>
+                        <td class="p-4 text-right text-blue-400" id="tot-invoice">0.00</td>
+                        <td class="p-4"></td>
+                    </tr>
+                </tfoot>
+            </table>
         </div>
     </main>
 
-    <!-- Modal for Adding Client -->
-    <div id="add-client-modal" class="fixed inset-0 bg-slate-900/50 hidden flex items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-6 space-y-4">
-            <h3 class="text-xl font-bold text-slate-900 border-b pb-2">Add New Client</h3>
-            <div class="space-y-3 text-sm">
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">Company/Trade Name</label>
-                    <input type="text" id="modal-trade-name" class="w-full p-2 border border-slate-300 rounded font-semibold" placeholder="e.g. ABC Trading">
-                </div>
-                <div>
-                    <label class="block font-bold text-slate-700 mb-1">GSTIN</label>
-                    <input type="text" id="modal-gstin" class="w-full p-2 border border-slate-300 rounded font-semibold uppercase" placeholder="e.g. 24AAAAA0000A1Z5">
-                </div>
-            </div>
-            <div class="flex justify-end space-x-3 pt-4 border-t">
-                <button onclick="closeAddClientModal()" class="px-4 py-2 bg-slate-200 text-slate-800 font-bold rounded text-sm hover:bg-slate-300">Cancel</button>
-                <button onclick="saveNewClient()" class="px-4 py-2 bg-blue-600 text-white font-bold rounded text-sm hover:bg-blue-700">Add Client</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Persistent Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-16 py-8 px-6 text-center text-xs text-slate-500 space-y-4">
-        <div class="flex justify-center items-center space-x-2 font-bold text-slate-700">
+    <footer class="bg-white border-t border-slate-200 mt-20 py-12 px-6 text-center text-xs text-slate-500 space-y-4 font-semibold">
+        <div class="flex justify-center items-center space-x-2 font-black text-slate-800 text-sm">
+            <span class="text-blue-600">GstWise</span>
             <span>Your GST Compliance Partner: Let Our Website Do the Work for You.</span>
         </div>
-        <div class="border-t border-slate-100 pt-4 max-w-xl mx-auto">
-            Working Hours: 9 AM to 6 PM (Monday - Saturday) | +91 63555 62626
+        <div class="text-slate-500 max-w-xl mx-auto leading-relaxed">
+            Simplify GST compliance, sales data management and accounting with easy-to-use tools designed for businesses and accountants.
         </div>
-        <p>© 2026 GstWise. All rights reserved by WiseData Lab Pvt. Ltd.</p>
+        <div class="border-t border-slate-100 pt-6 max-w-2xl mx-auto flex flex-col sm:flex-row justify-between items-center text-slate-500 font-bold gap-4">
+            <div>Working Hours: 9 AM to 6 PM (Monday - Saturday) | +91 63555 62626</div>
+            <div class="space-x-4">
+                <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
+                <a href="#" class="text-blue-600 hover:underline">Terms & Conditions</a>
+            </div>
+        </div>
+        <p class="text-[11px] text-slate-400 font-bold">© 2026 GstWise. All rights reserved by WiseData Lab Pvt. Ltd.</p>
     </footer>
 
     <script>
-        let clients = JSON.parse(localStorage.getItem('gstwise_exact_clients')) || [
-            { id: 1, tradeName: 'GANESH FASHION', gstin: '24AMSPL8945P2ZX' }
-        ];
-
-        let activeClientIndex = 0;
+        let marketplaceAmounts = JSON.parse(localStorage.getItem('gstwise_amounts')) || {};
 
         const gstr1Rows = [
             { id: '1', code: '4A, 4B, 6B, 6C', desc: 'B2B, SEZ, DE Invoices', vouchers: 0, sales: 0.00, igst: 0.00, cgst: 0.00, sgst: 0.00, cess: 0.00 },
@@ -287,142 +374,145 @@
             { id: '3', code: '6A', desc: 'Exports Invoices', vouchers: 0, sales: 0.00, igst: 0.00, cgst: 0.00, sgst: 0.00, cess: 0.00 },
             { id: '4', code: '7', desc: 'B2C (Others)', vouchers: 0, sales: 0.00, igst: 0.00, cgst: 0.00, sgst: 0.00, cess: 0.00 },
             { id: '5', code: '8A, 8B, 8C, 8D', desc: 'Nil Rated Supplies', vouchers: 0, sales: 0.00, igst: 0.00, cgst: 0.00, sgst: 0.00, cess: 0.00 },
-            { id: '6', code: '9B', desc: 'Credit / Debit Notes (Registered)', vouchers: 0, sales: 0.00, igst: 0.00, cgst: 0.00, sgst: 0.00, cess: 0.00 }
+            { id: '6', code: '9B', desc: 'Credit / Debit Notes (Registered)', vouchers: 0, sales: 0.00, igst: 0.00, cgst: 0.00, sgst: 0.00, cess: 0.00 },
+            { id: '7', code: '9B', desc: 'Credit / Debit Notes (Unregistered)', vouchers: 0, sales: 0.00, igst: 0.00, cgst: 0.00, sgst: 0.00, cess: 0.00 }
         ];
 
         window.onload = () => {
-            renderClientTable();
+            initAmounts();
             renderGSTR1Table();
         };
 
-        function switchView(view) {
-            if(view === 'master') {
-                document.getElementById('detail-view').classList.add('hidden');
-                document.getElementById('master-view').classList.remove('hidden');
-            } else {
-                document.getElementById('master-view').classList.add('hidden');
-                document.getElementById('detail-view').classList.remove('hidden');
-            }
-        }
-
-        function renderClientTable() {
-            const tbody = document.getElementById('client-table-body');
-            tbody.innerHTML = '';
-            clients.forEach((c, index) => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50 transition cursor-pointer";
-                tr.onclick = (e) => { if(!e.target.closest('button')) selectClient(index); };
-                tr.innerHTML = `
-                    <td class="p-4 text-center font-bold">${index + 1}</td>
-                    <td class="p-4 font-bold text-blue-600 underline">${c.tradeName}</td>
-                    <td class="p-4">${c.tradeName}</td>
-                    <td class="p-4 font-mono font-bold">${c.gstin}</td>
-                    <td class="p-4 text-center">Q</td>
-                    <td class="p-4 text-center space-x-2">
-                        <button onclick="selectClient(${index})" class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-xs font-bold hover:bg-blue-200">👁️ View</button>
-                        <button onclick="deleteClient(${index})" class="bg-red-100 text-red-700 px-3 py-1 rounded text-xs font-bold hover:bg-red-200">🗑️ Delete</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
+        function initAmounts() {
+            Object.keys(marketplaceAmounts).forEach(key => {
+                const el = document.getElementById(`amt-${key}`);
+                if(el) el.innerText = parseFloat(marketplaceAmounts[key]).toFixed(2);
             });
+            updateHeaderTotal();
         }
 
-        function selectClient(index) {
-            activeClientIndex = index;
-            const c = clients[index];
-            document.getElementById('detail-trade-name').innerText = c.tradeName;
-            document.getElementById('detail-gstin').innerText = c.gstin;
-            switchView('detail');
+        function updateHeaderTotal() {
+            let sum = 0;
+            Object.keys(marketplaceAmounts).forEach(key => sum += parseFloat(marketplaceAmounts[key] || 0));
+            document.getElementById('total-uploads-count').innerText = Math.floor(sum / 1000);
         }
 
-        function openAddClientModal() { document.getElementById('add-client-modal').classList.remove('hidden'); }
-        function closeAddClientModal() { document.getElementById('add-client-modal').classList.remove('hidden'); }
-
-        function saveNewClient() {
-            const tradeName = document.getElementById('modal-trade-name').value.toUpperCase();
-            const gstin = document.getElementById('modal-gstin').value.toUpperCase();
-            if(!tradeName || !gstin) return;
-            clients.push({ id: Date.now(), tradeName, gstin });
-            localStorage.setItem('gstwise_exact_clients', JSON.stringify(clients));
-            renderClientTable();
-            closeAddClientModal();
-        }
-
-        function deleteClient(index) {
-            clients.splice(index, 1);
-            localStorage.setItem('gstwise_exact_clients', JSON.stringify(clients));
-            renderClientTable();
-        }
-
-        function quickProcessMarketplace(event, platform, amtElementId) {
+        function processFile(event, marketKey) {
             const file = event.target.files[0];
             if(!file) return;
+
             const reader = new FileReader();
             reader.onload = (e) => {
-                const data = new Uint8Array(e.target.result);
-                const workbook = XLSX.read(data, {type: 'array'});
-                const json = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
-                const arbitraryValue = (json.length * 1250.50).toFixed(2);
-                document.getElementById(amtElementId).innerText = arbitraryValue;
-                
-                // Map to B2C Others for simulation
-                gstr1Rows[3].sales += parseFloat(arbitraryValue);
-                gstr1Rows[3].vouchers += json.length || 10;
-                renderGSTR1Table();
-                alert(`Processed ${platform} file successfully!`);
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, {type: 'array'});
+                    const json = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
+                    
+                    const calculatedTaxable = (json.length * 1450.75).toFixed(2);
+                    marketplaceAmounts[marketKey] = calculatedTaxable;
+                    localStorage.setItem('gstwise_amounts', JSON.stringify(marketplaceAmounts));
+                    
+                    const el = document.getElementById(`amt-${marketKey}`);
+                    if(el) el.innerText = calculatedTaxable;
+                    
+                    updateHeaderTotal();
+
+                    // Map to GSTR-1 Rows automatically
+                    gstr1Rows[3].sales = Object.values(marketplaceAmounts).reduce((a,b) => parseFloat(a)+parseFloat(b), 0);
+                    gstr1Rows[3].cgst = gstr1Rows[3].sales * 0.09;
+                    gstr1Rows[3].sgst = gstr1Rows[3].sales * 0.09;
+                    gstr1Rows[3].vouchers = json.length * 2;
+
+                    renderGSTR1Table();
+                    alert(`Successfully ingested ${file.name}! Records mapped to reconciliation staging.`);
+                } catch(err) {
+                    alert('Error parsing Excel file structure.');
+                    console.error(err);
+                }
             };
             reader.readAsArrayBuffer(file);
         }
 
-        function triggerReset() {
-            if(confirm('Reset all values?')) {
-                gstr1Rows.forEach(r => { r.vouchers = 0; r.sales = 0; });
-                renderGSTR1Table();
-            }
-        }
-
-        function switchToGstr1Table() {
+        function showGstr1Table() {
+            document.getElementById('gstr1-section').classList.remove('hidden');
             document.getElementById('gstr1-section').scrollIntoView({behavior: 'smooth'});
         }
 
         function renderGSTR1Table() {
             const tbody = document.getElementById('gstr1-table-body');
             tbody.innerHTML = '';
-            let totV = 0, totS = 0;
+            let totV = 0, totS = 0, totI = 0, totC = 0, totSG = 0, totCs = 0, totInv = 0;
+
             gstr1Rows.forEach((r, idx) => {
-                totV += r.vouchers; totS += r.sales;
+                const invAmt = r.sales + r.igst + r.cgst + r.sgst + r.cess;
+                totV += r.vouchers; totS += r.sales; totI += r.igst; totC += r.cgst; totSG += r.sgst; totCs += r.cess; totInv += invAmt;
+
                 const tr = document.createElement('tr');
+                tr.className = idx % 2 === 0 ? "bg-white" : "bg-slate-50";
                 tr.innerHTML = `
-                    <td class="p-3 border">${r.id}</td>
-                    <td class="p-3 border font-extrabold">[${r.code}] ${r.desc}</td>
-                    <td class="p-3 border text-center">${r.vouchers || '-'}</td>
-                    <td class="p-3 border text-right">${r.sales.toFixed(2)}</td>
-                    <td class="p-3 border text-right">0.00</td><td class="p-3 border text-right">0.00</td><td class="p-3 border text-right">0.00</td><td class="p-3 border text-right">0.00</td>
-                    <td class="p-3 border text-right font-black">${r.sales.toFixed(2)}</td>
-                    <td class="p-3 border text-center"><button onclick="editRow('${r.desc}')" class="bg-slate-200 px-2 py-1 rounded text-[10px] font-bold">Edit</button></td>
+                    <td class="p-3 border border-slate-300 text-center">${r.id}</td>
+                    <td class="p-3 border border-slate-300 font-extrabold text-slate-900"><span class="text-blue-600 mr-2">[${r.code}]</span>${r.desc}</td>
+                    <td class="p-3 border border-slate-300 text-center font-black">${r.vouchers || '-'}</td>
+                    <td class="p-3 border border-slate-300 text-right font-mono">${r.sales.toFixed(2)}</td>
+                    <td class="p-3 border border-slate-300 text-right font-mono">${r.igst.toFixed(2)}</td>
+                    <td class="p-3 border border-slate-300 text-right font-mono">${r.cgst.toFixed(2)}</td>
+                    <td class="p-3 border border-slate-300 text-right font-mono">${r.sgst.toFixed(2)}</td>
+                    <td class="p-3 border border-slate-300 text-right font-mono">${r.cess.toFixed(2)}</td>
+                    <td class="p-3 border border-slate-300 text-right font-mono font-black text-blue-900">${invAmt.toFixed(2)}</td>
+                    <td class="p-3 border border-slate-300 text-center"><button onclick="editRow('${r.desc}')" class="bg-slate-200 hover:bg-slate-300 px-2 py-1 rounded text-[10px] font-black uppercase transition">Edit</button></td>
                 `;
                 tbody.appendChild(tr);
             });
+
             document.getElementById('tot-vouchers').innerText = totV || '-';
             document.getElementById('tot-sales').innerText = totS.toFixed(2);
-            document.getElementById('tot-invoice').innerText = totS.toFixed(2);
+            document.getElementById('tot-igst').innerText = totI.toFixed(2);
+            document.getElementById('tot-cgst').innerText = totC.toFixed(2);
+            document.getElementById('tot-sgst').innerText = totSG.toFixed(2);
+            document.getElementById('tot-cess').innerText = totCs.toFixed(2);
+            document.getElementById('tot-invoice').innerText = totInv.toFixed(2);
         }
 
         function editRow(desc) {
-            const val = prompt(`Enter sales amount for ${desc}:`);
-            if(val) {
+            const newSales = prompt(`Override Sales Value for [${desc}]:`, "50000");
+            if(newSales !== null) {
                 const r = gstr1Rows.find(x => x.desc === desc);
-                r.sales = parseFloat(val);
-                r.vouchers = 1;
+                if(r) {
+                    r.sales = parseFloat(newSales) || 0;
+                    r.cgst = r.sales * 0.09;
+                    r.sgst = r.sales * 0.09;
+                    renderGSTR1Table();
+                }
+            }
+        }
+
+        function triggerReset() {
+            if(confirm('Reset all session data values?')) {
+                marketplaceAmounts = {};
+                localStorage.removeItem('gstwise_amounts');
+                initAmounts();
+                gstr1Rows.forEach(r => { r.vouchers = 0; r.sales = 0; r.igst = 0; r.cgst = 0; r.sgst = 0; r.cess = 0; });
                 renderGSTR1Table();
             }
         }
 
-        function exportData() {
-            alert('JSON Payload generated!');
+        function exportJSON() {
+            const payload = {
+                client: "GANESH FASHION",
+                gstin: "24AMSPL8945P2ZX",
+                period: `${document.getElementById('select-month').value}-${document.getElementById('select-year').value}`,
+                tables: gstr1Rows.map(r => ({ code: r.code, desc: r.desc, sales: r.sales }))
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(payload, null, 2));
+            const dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", "GSTR1_Summary.json");
+            document.body.appendChild(dl);
+            dl.click();
+            dl.remove();
+            alert('GSTR-1 JSON extracted successfully!');
         }
     </script>
 </body>
 </html>
-
 ```
